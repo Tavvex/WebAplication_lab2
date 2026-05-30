@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Проверка номера телефона</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Введите номер телефона</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Номер телефона:</label>
+                        <input type="text" 
+                               class="form-control {% if error %}is-invalid{% endif %}" 
+                               id="phone" 
+                               name="phone" 
+                               value="{{ phone_value }}"
+                               placeholder="+7 (123) 456-75-90">
+                        
+                        {% if error %}
+                            <div class="invalid-feedback">
+                                {{ error }}
+                            </div>
+                        {% endif %}
+                        
+                        <div class="form-text mt-3">
+                            <strong>Допустимые форматы:</strong><br>
+                            • +7 (123) 456-75-90<br>
+                            • 8(123)4567590<br>
+                            • 123.456.75.90<br>
+                            • и другие комбинации цифр с пробелами, скобками, дефисами, точками и +
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Проверить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        {% if result %}
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Результат</h5>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-center">Отформатированный номер:</h4>
+                    <p class="display-6 text-center text-primary">{{ result }}</p>
+                    <p class="text-muted text-center">Номер успешно прошел валидацию</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

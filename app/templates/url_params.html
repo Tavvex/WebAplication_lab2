@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Параметры URL</h1>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">Добавьте параметры в URL</h5>
+    </div>
+    <div class="card-body">
+        <p class="text-muted">
+            Пример: <code>/url-params?name=Иван&age=25&city=Москва</code>
+        </p>
+        
+        {% if params %}
+            <h5>Полученные параметры:</h5>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Ключ</th>
+                        <th>Значение</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for key, value in params.items() %}
+                    <tr>
+                        <td>{{ key }}</td>
+                        <td>{{ value }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="alert alert-info">
+                Параметры не переданы. Добавьте их в URL после знака <strong>?</strong>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

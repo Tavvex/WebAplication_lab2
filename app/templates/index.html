@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <h1 class="my-5 text-center">Лабораторная работа №2</h1>
+        <h2 class="mb-4">Работа с данными запроса</h2>
+        
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Часть 1. Отображение данных запроса</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group">
+                            <li class="list-group-item">
+                                <a href="{{ url_for('url_params') }}">Параметры URL</a>
+                                <small class="text-muted d-block">Пример: /url-params?name=Иван&age=25&city=Москва</small>
+                            </li>
+                            <li class="list-group-item">
+                                <a href="{{ url_for('headers') }}">Заголовки запроса</a>
+                                <small class="text-muted d-block">Все HTTP заголовки, отправленные браузером</small>
+                            </li>
+                            <li class="list-group-item">
+                                <a href="{{ url_for('cookies') }}">Cookie</a>
+                                <small class="text-muted d-block">Файлы cookie, сохраненные в браузере</small>
+                            </li>
+                            <li class="list-group-item">
+                                <a href="{{ url_for('login') }}">Форма авторизации</a>
+                                <small class="text-muted d-block">Введите логин и пароль для проверки POST данных</small>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Часть 2. Форма с обработкой ошибок</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group">
+                            <li class="list-group-item">
+                                <a href="{{ url_for('phone') }}">Проверка номера телефона</a>
+                                <small class="text-muted d-block">Валидация и форматирование номера</small>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
